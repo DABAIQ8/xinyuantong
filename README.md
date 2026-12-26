@@ -70,7 +70,7 @@ EXPO_PUBLIC_QWEATHER_API_HOST=你的和风天气 API Host  # 可选
 
 ### 我的（个人页）保留项
 
-个人基础信息、课表与同步、协议与隐私（用户协议 / 隐私政策 / 免责声明）、数据与更新（版本与检查更新、项目主页、清理缓存、清除本机数据）、外观与主题。更新源与项目主页都指向**你自己的 GitHub**：`src/config.ts` 的 `UPDATE_BASE_URL` 与 `PROJECT_HOME_URL`，仓库名未确定前留空即可，界面会显示「待填写」而不是跳到上游地址。
+个人基础信息、课表与同步、协议与隐私（用户协议 / 隐私政策 / 免责声明）、数据与更新（版本与检查更新、项目主页、清理缓存、清除本机数据）、外观与主题。更新源与项目主页都指向本 Fork 自己的 GitHub：`src/config.ts` 的 `UPDATE_BASE_URL`（本仓库 `updates/version.json`）与 `PROJECT_HOME_URL`（`DABAIQ8/xinyuantong`），不指向上游作者地址；留空时界面显示「待填写」。
 
 ### 更新通道
 

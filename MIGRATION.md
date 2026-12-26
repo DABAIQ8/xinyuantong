@@ -82,8 +82,8 @@ npm run icons
 
 ## 五、发布前检查
 
-- [ ] `src/config.ts` 的 `UPDATE_BASE_URL` 已改成自己的地址或保持留空
-- [ ] `src/config.ts` 的 `PROJECT_HOME_URL` 已填自己的 GitHub 仓库（未定时界面显示“待填写”）
+- [x] `src/config.ts` 的 `UPDATE_BASE_URL` 已指向本仓库 `updates/` 的 raw 清单
+- [x] `src/config.ts` 的 `PROJECT_HOME_URL` 已填本仓库地址（`DABAIQ8/xinyuantong`）
 - [ ] `app.json` 的包名、版本号、versionCode 已是自己的
 - [ ] APK 使用自己的签名（`npm run sign:android`），不要复用上游签名
 - [ ] `.env.local`、`capture/`、`credentials/` 未提交
@@ -112,7 +112,11 @@ npm run icons
 
 | 配置项 | 位置 | 现在 | 需要什么 |
 |---|---|---|---|
-| 一卡通入口 | `CAMPUS.oneCard.home` | 空 | 新技术学院一卡通官方入口（服务大厅显示「待配置」） |
-| 教务地址 | `CAMPUS.jwxt.base` | `http://jwglxt.hbeutc.cn:20000/jwglxt` | 如需更换再改；真账号登录与课表解析仍需联调 |
-| 更新与主页 | `UPDATE_BASE_URL`、`PROJECT_HOME_URL` | 空 | 你自己的 GitHub Pages / 仓库地址 |
+| 一卡通入口 | `CAMPUS.oneCard.home` / `.sso` | 已填 `hghxyx.hbeu.edu.cn`（与主校同一平台，2026-12-26 实测 campus-card 200、CAS 跳 authserver 200） | 用本校账号登录一次确认余额/账单可读 |
+| 教务地址 | `CAMPUS.jwxt.base` | `http://jwglxt.hbeutc.cn:20000/jwglxt` | 真账号登录与课表/成绩解析仍需联调 |
+| 更新与主页 | `UPDATE_BASE_URL`、`PROJECT_HOME_URL` | 已填本仓库 `DABAIQ8/xinyuantong` 与 `updates/version.json` | 发布 APK 后把 `updates/version.json` 的 versionCode 改大并填 apkUrl/sha256/size |
+
+> 网络备注：本机直连 `github.com:443` 会被拦，`git push` 需要走系统代理
+> （实测 `127.0.0.1:7897` 可用）：
+> `git -c http.proxy=http://127.0.0.1:7897 push`。用 GitHub 网页或 App 端操作不受影响。
 | iOS 真机 | `app.json` → `ios.infoPlist.NSAppTransportSecurity` | 已为 `jwglxt.hbeutc.cn` 开明文例外 | iOS 真机构建后确认能打开 HTTP 教务页面 |
