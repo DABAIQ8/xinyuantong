@@ -36,7 +36,7 @@ import {
 } from 'lucide-react-native'
 import type { HbeuAppItem } from './hbeu'
 
-export type ServiceCategory = '常用' | '学习' | '生活' | '办事' | '信息' | '图书馆'
+export type ServiceCategory = '常用' | '学习' | '生活' | '办事' | '信息'
 export type ServiceSource = 'hbeu' | 'ehall' | 'mobile' | 'desktop'
 
 export interface ServiceApp {

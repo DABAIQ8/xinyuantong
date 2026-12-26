@@ -157,16 +157,18 @@ export default function UtilityScreen() {
   const styles = useStyles()
   const insets = useSafeAreaInsets()
   const params = useLocalSearchParams<{ tab?: string }>()
-  const [tab, setTab] = useState<UtilityTab>(() =>
-    params.tab === 'elec' || params.tab === 'drink' ? params.tab : 'shower',
+  const paramTabKey = typeof params.tab === 'string' ? params.tab : ''
+  const paramTab: UtilityTab | null =
+    paramTabKey === 'elec' || paramTabKey === 'drink' || paramTabKey === 'shower' ? paramTabKey : null
+  // 从「生活」页的卡片进入时按传入的分段参数定位；本页内手动切换则记在 tabPick 上，
+  // 参数变化时 tabPick 自动失效并回到参数指定的分段（不在 effect 里 setState）。
+  const [tabPick, setTabPick] = useState<{ key: string; value: UtilityTab } | null>(null)
+  const tab: UtilityTab =
+    tabPick && tabPick.key === paramTabKey ? tabPick.value : (paramTab ?? 'shower')
+  const setTab = useCallback(
+    (next: UtilityTab) => setTabPick({ key: paramTabKey, value: next }),
+    [paramTabKey],
   )
-
-  // 从「生活」页的卡片进入时，按传入的分段参数定位到对应面板
-  useEffect(() => {
-    if (params.tab === 'elec' || params.tab === 'drink' || params.tab === 'shower') {
-      setTab(params.tab)
-    }
-  }, [params.tab])
   const [qzhqSheet, setQzhqSheet] = useState(false)
   const [menuSlot, setMenuSlot] = useState<UtilitySlot | null>(null)
   const [menuVisible, setMenuVisible] = useState(false)

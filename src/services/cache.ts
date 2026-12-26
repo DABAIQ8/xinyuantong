@@ -57,7 +57,7 @@ export function getAppCacheSize(): number {
  * 自动清理可再生成的缓存文件，返回释放的字节数：
  * - 更新安装包（updates/ 与根目录 *.apk）：aggressive 时全部移除；否则仅移除 2 小时前的残留
  * - DocumentPicker 副本：aggressive 时全部移除；否则移除 24 小时前的旧文件
- * - DeepSeek 上传临时文件（根目录「时间戳-文件名」）：aggressive 时清理；否则清理 1 小时前的残留
+ * - 网页上传/选择文件产生的临时副本（根目录「时间戳-文件名」）：aggressive 时清理；否则清理 1 小时前的残留
  * - 其它根目录文件：aggressive 时移除 24 小时前的，否则移除 7 天前的
  */
 export function cleanupAppCache(options?: { aggressive?: boolean }): number {

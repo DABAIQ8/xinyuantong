@@ -56,17 +56,16 @@
 | 电动车充电 | `src/services/washpayer.ts` | `https://www.washpayer.com` | 设备与账号归属主校 |
 | 洗衣 | `src/app/(tabs)/charge.tsx:2134,2155` | `washpayer.com` | 同上 |
 | 热水 / 直饮水 | `src/services/qzhq.ts` | `https://qzhqapi.china-qzxy.cn/combination` | 趣智，按学校签约主体区分 |
-| 图书馆 | `src/services/library.ts:21-30` | 超星 `fid=25361`、`mAppId=11616102` | fid 是机构号，换学校必须换 |
-| 图书馆 OPAC | `src/services/library.ts:61-133` | `mfindhbeu.libsp.com`、`lib.hbeu.edu.cn`、`hbgcxy.chineseall.cn` | 本校图书馆系统是否同一套需确认 |
+| 图书馆 / 图书馆 OPAC | ~~`src/services/library.ts`~~（已删除） | 超星 `fid=25361`、`mAppId=11616102`、`mfindhbeu.libsp.com` | 该模块已整体移除，此处仅作历史记录 |
 | 水电缴费项目号 | `src/services/hbeu.ts`（`feeitemid: '429'`，共 5 处） | 主校收费项目 ID | 本校项目号不同则水电永远查不出数据 |
-| 校内 AI | `src/services/deepseek.ts:6-10` | `http://172.28.23.1:8080` | 校内网 IP，校外不可达 |
+| 校内 AI | ~~`src/services/deepseek.ts`~~（已删除） | `http://172.28.23.1:8080` | 校内网 IP，校外不可达；该模块已整体移除 |
 
 ## 三、还需要改的界面文案
 
 `湖北工程学院` 仍出现在以下位置，建议在地址确认后一并改为本校表述（避免"界面说本校、实际连主校"的错位）：
 
 - `src/app/(tabs)/timetable.tsx`、`src/app/hbeu-login.tsx`、`src/app/import.tsx`、`src/components/JwxtForms.tsx`：办事大厅登录引导
-- `src/app/webview.tsx`：图书馆与存包柜指引（图书馆入口已下线，文案可后续清理）
+- ~~`src/app/webview.tsx`：图书馆与存包柜指引~~（已清理：存包柜分支与 libsp 引导脚本均已删除）
 - `src/services/jwxt.ts`：教务错误提示
 - `src/services/apps.ts`：生活类入口描述文字（服务大厅已不再读取该列表，文件暂留作参考）
 
@@ -101,7 +100,7 @@ npm run icons
 | 本地提醒 | `src/services/notifications.ts` | 仅在用户主动设置未来提醒时申请权限；完成/删除/改时间时取消旧调度；Android 通知渠道 `todo-reminders`；权限被拒仍可正常使用待办 |
 | 服务大厅 | `src/app/(tabs)/services.tsx`（重写） | 只保留 2 个入口：**教务系统、一卡通**；未配置显示「待配置」并说明去 `src/config.ts` 的哪一项填 |
 | 我的 | `src/app/(tabs)/profile.tsx`（重写） | 只保留个人基础信息、课表与同步、协议与隐私、数据与更新、外观与主题；移除一卡通/充电/趣智/图书馆账户卡 |
-| 功能开关 | `src/features.ts` | 删除 `todayCampus` 开关，并写明今日校园体系与智慧树「已明确移除、不再做占位开关」 |
+| 功能开关 | `src/features.ts` | 删除 `todayCampus`、`library`、`ai` 三个开关，只留 `timetable/life/utility/charge/todos/services`，并写明已移除功能「不再做占位开关」 |
 | 集中配置 | `src/config.ts` | 删除 `todayCampus` / `smartTree` / `isTodayCampusUrl()`；新增 `PROJECT_HOME_URL`（用户自己的 GitHub 项目主页） |
 | 启动落点 | `src/app/index.tsx` | 不再强制跳登录页，直接进课表 Tab |
 | 残留清理 | 删除 `src/app/deepseek.tsx`、`src/app/library-login.tsx`、`src/state/TodoProvider.tsx` | 同步去掉 `services/apps.ts` 的 `nativeRoute` 字段与 DeepSeek 入口；待办页改为自包含实现 |
@@ -120,3 +119,19 @@ npm run icons
 > （实测 `127.0.0.1:7897` 可用）：
 > `git -c http.proxy=http://127.0.0.1:7897 push`。用 GitHub 网页或 App 端操作不受影响。
 | iOS 真机 | `app.json` → `ios.infoPlist.NSAppTransportSecurity` | 已为 `jwglxt.hbeutc.cn` 开明文例外 | iOS 真机构建后确认能打开 HTTP 教务页面 |
+
+## 七、第三轮收尾（2026-12-26，死代码与文案清理）
+
+第二轮只做到「隐藏入口」，仍留有不可达的代码与声明了不存在功能的条款。本轮把**图书馆 / 校内 AI / 学工系统 / 超星学习通**从代码与法律文案里彻底摘掉，并顺手修掉唯一一条 lint 报错。
+
+| 项目 | 文件 | 改动 |
+|---|---|---|
+| 删除死代码 | `src/services/library.ts`、`src/services/deepseek.ts`、`src/components/AiMarkdown.tsx` | 三者全仓已无 import；`src/state/UtilityProvider.tsx` 里对 `clearDeepSeekSession` 的调用与 import 一并移除 |
+| WebView 清理 | `src/app/webview.tsx` | 删除图书馆存包柜（`hbeulib.lib.letoochina.cn`）跳转提示分支，以及 libsp（`mfindhbeu.libsp.com`）的 `LIBSP_BOOTSTRAP_JS` 引导脚本与注入引用 |
+| 类型与开关 | `src/services/apps.ts`、`src/features.ts` | `ServiceCategory` 去掉 `图书馆`；`FEATURES` 去掉 `library` / `ai` 两个恒为 false 的占位开关 |
+| 界面文案 | `src/app/appearance.tsx` | 主题预览里的「办事大厅 · 图书馆」改为「办事大厅 · 教务系统」 |
+| 缓存注释 | `src/services/cache.ts` | 根目录「时间戳-文件名」临时副本的说明不再写「DeepSeek 上传」，改为「网页上传/选择文件」 |
+| 法律文档 | `src/constants/legal.ts` | 版本 2.2 → **2.3**：隐私政策删除「图书馆」「DeepSeek / 校内 AI」整条（原 2.6、2.7）并把 2.8~2.13 顺移为 2.6~2.11；用户协议与免责声明删掉学工系统、超星/学习通、图书馆、AI 对话/文件上传、借阅与预约、对话历史等表述；免责「七、AI 内容、图书馆与第三方内容风险」改为「七、第三方内容与链接风险」并删除原 7.1~7.3；两处把上游项目名误写成「新院通」的地方改回「湖工通」 |
+| lint 修复 | `src/app/utility.tsx` | 原 167 行 `useEffect` 里同步 `setState` 改为派生状态（`tabPick` + 参数 key），行为不变，`react-hooks/set-state-in-effect` 报错消失 |
+
+验收：`npx tsc --noEmit` 0 错误；`npx expo lint` 0 问题。

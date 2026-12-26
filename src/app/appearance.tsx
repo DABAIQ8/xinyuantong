@@ -84,7 +84,7 @@ export default function AppearanceScreen() {
           >
             <View style={[styles.previewHeroBlob, { backgroundColor: colors.hero[2] }]} />
             <Text style={styles.previewHeroLabel}>服务大厅</Text>
-            <Text style={styles.previewHeroSub}>办事大厅 · 图书馆</Text>
+            <Text style={styles.previewHeroSub}>办事大厅 · 教务系统</Text>
             <View style={styles.previewPills}>
               <View style={styles.previewPill}>
                 <Text style={styles.previewPillText}>考试查询</Text>

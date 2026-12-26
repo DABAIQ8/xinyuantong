@@ -10,7 +10,6 @@ import {
   type ReactNode,
 } from 'react'
 import * as H from '../services/hbeu'
-import { clearDeepSeekSession } from '../services/deepseek'
 import * as Q from '../services/qzhq'
 
 const QZHQ_KEY = 'hgt.qzhq.v1'
@@ -426,10 +425,7 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
 
   const logoutEhall = useCallback(async () => {
     setEhallLogged(false)
-    await Promise.all([
-      AsyncStorage.removeItem(EHALL_KEY).catch(() => undefined),
-      clearDeepSeekSession().catch(() => undefined),
-    ])
+    await AsyncStorage.removeItem(EHALL_KEY).catch(() => undefined)
   }, [])
 
   useEffect(() => {
