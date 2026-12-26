@@ -137,3 +137,18 @@ npm run icons
 | lint 修复 | `src/app/utility.tsx` | 原 167 行 `useEffect` 里同步 `setState` 改为派生状态（`tabPick` + 参数 key），行为不变，`react-hooks/set-state-in-effect` 报错消失 |
 
 验收：`npx tsc --noEmit` 0 错误；`npx expo lint` 0 问题。
+
+## 八、第四轮：课表改接新技术学院自己的教务系统（2026-12-26）
+
+此前课表虽然抓的是新技术学院正方教务，但**入口挂在「湖北工程学院办事大厅」统一身份认证后面**：没登录办事大厅就不会同步，课表页因此提示「请先登录湖北工程学院办事大厅」。本轮把课表这条链路彻底改成走本校教务。
+
+| 项目 | 文件 | 改动 |
+|---|---|---|
+| 新增登录页 | `src/app/jwxt-login.tsx`（新增） | 可见 WebView 直接打开 `jwxtLoginUrl()`（`http://jwglxt.hbeutc.cn:20000/jwglxt/xtgl/login_slogin.html`，页面自带 `xxdm=13258`）。用户在学校官方页面上输学号密码（含可能弹出的验证码），页面跳到 `/jwglxt/` 下非登录页后，在同一个 WebView 里注入 `buildTimetableScript` 同源抓课表，成功后写登录态并回课表页 |
+| 登录态 | `src/state/UtilityProvider.tsx` | 新增 `jwxtLogged` / `loginJwxt` / `logoutJwxt`，键 `hgt.jwxt.v1`，与办事大厅的 `hgt.ehall.v1` 完全分开 |
+| 同步桥 | `src/components/EhallSyncBridges.tsx` | 自动同步的门槛从 `ehallLogged` 换成 `jwxtLogged`；隐藏 WebView 先落 `buildJwxtUrl('/xtgl/index_initMenu.html')`，被踢回 `login_slogin` 就判会话失效并清掉登录态；失败探测改为探教务基址 |
+| 界面 | `src/app/(tabs)/timetable.tsx`、`src/components/JwxtForms.tsx`、`src/app/(tabs)/profile.tsx` | 课表页空状态、同步错误条、我的页「课表同步」全部改为「新技术学院教务系统」，登录按钮跳 `/jwxt-login`；「清除本机数据」同时清教务登录态 |
+| 一卡通 | `src/app/hbeu-login.tsx` | 统一身份认证登录只保留给一卡通等主校平台，文案说明课表已不再依赖办事大厅 |
+| 法律 | `src/constants/legal.ts` | 版本 2.4 → **2.5**：隐私政策 2.2 改为「在本地 WebView 登录新技术学院教务系统同步课表、账号密码不保存」，5.2 的第三方清单把教务系统与统一认证分别对应到各自用途 |
+
+验收：`npx tsc --noEmit` 0 错误；`npx eslint` 对改动文件 0 问题。**真账号登录、课表解析、会话过期后的重新登录均未联调**（教务会话是 `JSESSIONID` 会话 Cookie，杀进程后失效，下次打开需重新登录一次）。

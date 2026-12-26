@@ -21,7 +21,7 @@ export function HbeuEhallForm() {
     ehallSyncError,
     syncEhallTimetable,
   } = useApp()
-  const { ehallLogged } = useUtility()
+  const { jwxtLogged } = useUtility()
   const { colors } = useTheme()
   const styles = useStyles()
 
@@ -40,26 +40,26 @@ export function HbeuEhallForm() {
         <View
           style={[
             styles.ehallDot,
-            { backgroundColor: ehallLogged ? colors.green : colors.amber },
+            { backgroundColor: jwxtLogged ? colors.green : colors.amber },
           ]}
         />
         <Text style={styles.ehallStatusTitle}>
-          {ehallLogged ? '办事大厅已登录' : '尚未登录办事大厅'}
+          {jwxtLogged ? '新技术学院教务已登录' : '尚未登录新技术学院教务'}
         </Text>
       </View>
       <Text style={styles.ehallStatusText}>
-        {ehallLogged
-          ? '课表直接从办事大厅里的教务系统同步，无需再输入教务学号和密码。每次打开 App 会自动刷新，也可以在这里手动同步。'
-          : '首次使用请先登录湖北工程学院办事大厅（统一身份认证）。登录一次后，课表、水电费 / 一卡通、服务大厅无需重复登录。'}
+        {jwxtLogged
+          ? '课表直接从湖北工程学院新技术学院教务系统（jwglxt.hbeutc.cn）同步。每次打开 App 会自动刷新，也可以在这里手动同步。'
+          : '首次使用请先登录湖北工程学院新技术学院教务系统，登录成功后会自动读取本学期课表。账号密码只填在学校官方页面里。'}
       </Text>
       <Text style={styles.ehallSyncText}>{syncText}</Text>
 
-      {!ehallLogged ? (
+      {!jwxtLogged ? (
         <Pressable
-          onPress={() => router.push('/hbeu-login')}
+          onPress={() => router.push('/jwxt-login')}
           style={({ pressed }) => [styles.primaryButton, pressed && { opacity: 0.86 }]}
         >
-          <Text style={styles.primaryText}>登录湖北工程学院办事大厅</Text>
+          <Text style={styles.primaryText}>登录新技术学院教务</Text>
         </Pressable>
       ) : (
         <>
@@ -80,13 +80,13 @@ export function HbeuEhallForm() {
             </Text>
           </Pressable>
           <Pressable
-            onPress={() => router.push('/hbeu-login')}
+            onPress={() => router.push('/jwxt-login')}
             style={({ pressed }) => [
               styles.secondaryButton,
               pressed && { opacity: 0.86 },
             ]}
           >
-            <Text style={styles.secondaryText}>重新登录办事大厅</Text>
+            <Text style={styles.secondaryText}>重新登录教务系统</Text>
           </Pressable>
         </>
       )}
@@ -100,7 +100,7 @@ export function HbeuEhallForm() {
       <View style={styles.privacyRow}>
         <ShieldCheck size={12} color={colors.subtle} />
         <Text style={styles.privacyText}>
-          不再保存教务系统的学号和密码；办事大厅登录态仅保存在本机，由系统统一认证页面管理。
+          不保存教务系统的学号和密码；登录态由新技术学院教务系统网页自己管理，仅保存在本机。
         </Text>
       </View>
     </View>

@@ -230,7 +230,7 @@ export default function HbeuLoginScreen() {
       <View style={styles.banner}>
         <ShieldCheck size={14} color={colors.indigo} />
         <Text style={styles.bannerText}>
-          使用湖北工程学院办事大厅（统一身份认证）账号登录。登录一次后，课表、水电费 / 一卡通、服务大厅会自动使用办事大厅登录态，无需重复登录；电动车充电页需单独导入令牌。账号信息仅保存在本机。
+          使用湖北工程学院统一身份认证账号登录，用于一卡通校园服务等主校平台。课表已改为登录「新技术学院教务系统」，不再需要办事大厅登录态。账号信息仅保存在本机。
         </Text>
       </View>
 
@@ -305,7 +305,7 @@ export default function HbeuLoginScreen() {
               <Text style={styles.overlayText}>
                 {done
                   ? setupMode
-                    ? '已登录办事大厅，正在进入并同步课表…'
+                    ? '已登录统一身份认证，正在返回…'
                     : '已登录办事大厅，正在返回…'
                   : nextOneCard
                     ? '正在通过办事大厅登录态进入一卡通校园服务'

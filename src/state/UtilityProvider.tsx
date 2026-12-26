@@ -15,6 +15,8 @@ import * as Q from '../services/qzhq'
 const QZHQ_KEY = 'hgt.qzhq.v1'
 const HBEU_KEY = 'hgt.hbeu.v1'
 const EHALL_KEY = 'hgt.ehall.v1'
+/** 新技术学院正方教务登录态标记（真正的会话 Cookie 由系统 WebView 保存） */
+const JWXT_KEY = 'hgt.jwxt.v1'
 const DEVICES_KEY = 'hgt.utility.devices.v1'
 const ROOM_KEY = 'hgt.utility.room.v1'
 
@@ -107,6 +109,8 @@ interface UtilityContextValue {
   qzhq: Q.QzhqSession | null
   hbeu: H.HbeuSession | null
   ehallLogged: boolean
+  /** 是否已登录新技术学院教务系统（课表数据源） */
+  jwxtLogged: boolean
   devices: Record<UtilitySlot, BoundDevice | null>
   statuses: Record<string, LiveStatus | undefined>
   active: Partial<Record<UtilitySlot, ActiveWater>>
@@ -121,6 +125,8 @@ interface UtilityContextValue {
   logoutHbeu: () => Promise<void>
   loginEhall: () => Promise<void>
   logoutEhall: () => Promise<void>
+  loginJwxt: () => Promise<void>
+  logoutJwxt: () => Promise<void>
   refreshStatus: (slot: UtilitySlot) => Promise<void>
   refreshAllStatuses: () => Promise<void>
   bindDevice: (slot: UtilitySlot, qrText: string) => Promise<BoundDevice>
@@ -155,6 +161,7 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
   const [qzhq, setQzhq] = useState<Q.QzhqSession | null>(null)
   const [hbeu, setHbeu] = useState<H.HbeuSession | null>(null)
   const [ehallLogged, setEhallLogged] = useState(false)
+  const [jwxtLogged, setJwxtLogged] = useState(false)
   const [devices, setDevices] = useState<Record<UtilitySlot, BoundDevice | null>>({
     shower: null,
     left: null,
@@ -205,16 +212,18 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
-      const [storedQ, storedH, storedDevices, storedRoom, storedEhall] =
+      const [storedQ, storedH, storedDevices, storedRoom, storedEhall, storedJwxt] =
         await Promise.all([
           AsyncStorage.getItem(QZHQ_KEY),
           AsyncStorage.getItem(HBEU_KEY),
           AsyncStorage.getItem(DEVICES_KEY),
           AsyncStorage.getItem(ROOM_KEY),
           AsyncStorage.getItem(EHALL_KEY),
+          AsyncStorage.getItem(JWXT_KEY),
         ])
       if (cancelled) return
       setEhallLogged(storedEhall === '1')
+      setJwxtLogged(storedJwxt === '1')
 
       if (storedQ) {
         try {
@@ -426,6 +435,16 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
   const logoutEhall = useCallback(async () => {
     setEhallLogged(false)
     await AsyncStorage.removeItem(EHALL_KEY).catch(() => undefined)
+  }, [])
+
+  const loginJwxt = useCallback(async () => {
+    setJwxtLogged(true)
+    await AsyncStorage.setItem(JWXT_KEY, '1').catch(() => undefined)
+  }, [])
+
+  const logoutJwxt = useCallback(async () => {
+    setJwxtLogged(false)
+    await AsyncStorage.removeItem(JWXT_KEY).catch(() => undefined)
   }, [])
 
   useEffect(() => {
@@ -788,6 +807,7 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
       qzhq,
       hbeu,
       ehallLogged,
+      jwxtLogged,
       devices,
       statuses,
       active,
@@ -802,6 +822,8 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
       logoutHbeu,
       loginEhall,
       logoutEhall,
+      loginJwxt,
+      logoutJwxt,
       refreshStatus,
       refreshAllStatuses,
       bindDevice,
@@ -829,6 +851,7 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
       qzhq,
       hbeu,
       ehallLogged,
+      jwxtLogged,
       devices,
       statuses,
       active,
@@ -843,6 +866,8 @@ export function UtilityProvider({ children }: { children: ReactNode }) {
       logoutHbeu,
       loginEhall,
       logoutEhall,
+      loginJwxt,
+      logoutJwxt,
       refreshStatus,
       refreshAllStatuses,
       bindDevice,

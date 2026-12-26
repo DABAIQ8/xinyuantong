@@ -86,7 +86,7 @@ export default function ProfileScreen() {
     ehallSyncError,
     syncEhallTimetable,
   } = useApp()
-  const { ehallLogged, logoutQzhq, logoutHbeu, logoutEhall } = useUtility()
+  const { jwxtLogged, logoutQzhq, logoutHbeu, logoutEhall, logoutJwxt } = useUtility()
   const { logout: logoutCharge } = useCharge()
   const { colors, mode, modeSetting, palette } = useTheme()
   const styles = useStyles()
@@ -142,6 +142,7 @@ export default function ProfileScreen() {
               logoutQzhq(),
               logoutHbeu(),
               logoutEhall(),
+              logoutJwxt(),
               logoutCharge(),
             ]).then(() => router.replace('/(tabs)/timetable'))
           },
@@ -264,7 +265,7 @@ export default function ProfileScreen() {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.name}>{student?.name ?? '新院用户'}</Text>
               <Text style={styles.heroSub}>
-                {ehallLogged ? `${semester} · 第 ${currentWeek} 周` : '尚未同步学籍与课表'}
+                {jwxtLogged ? `${semester} · 第 ${currentWeek} 周` : '尚未同步学籍与课表'}
               </Text>
             </View>
             <Pressable
@@ -400,14 +401,14 @@ export default function ProfileScreen() {
                 <Text style={styles.rowSub} numberOfLines={1}>
                   {ehallSyncing
                     ? '正在同步课表…'
-                    : ehallLogged
+                    : jwxtLogged
                       ? `上次同步 ${formatTime(lastSyncAt)}`
                       : '在「课表」页登录教务后同步'}
                 </Text>
               </View>
               <Pressable
                 onPress={() => {
-                  if (!ehallLogged) {
+                  if (!jwxtLogged) {
                     router.push('/(tabs)/timetable')
                     return
                   }
@@ -420,7 +421,7 @@ export default function ProfileScreen() {
                 ]}
               >
                 <Text style={[styles.smallBtnText, { color: colors.indigo }]}>
-                  {ehallSyncing ? '同步中' : ehallLogged ? '同步' : '去课表'}
+                  {ehallSyncing ? '同步中' : jwxtLogged ? '同步' : '去课表'}
                 </Text>
               </Pressable>
             </View>

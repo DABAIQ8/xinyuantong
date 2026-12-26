@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, StyleSheet, View } from 'react-native'
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview'
-import { EHALL_HOME_URL, ONECARD_SSO_URL, sessionFromAccessToken } from '../services/hbeu'
-import { CAMPUS } from '../config'
+import { ONECARD_SSO_URL, sessionFromAccessToken } from '../services/hbeu'
+import { CAMPUS, buildJwxtUrl } from '../config'
 import {
   autoTermParams,
   EHALL_JWXT_URL,
-  EHALL_JW_SSO_URL,
   hostOfUrl,
   semesterLabel,
 } from '../services/jwxt'
@@ -39,18 +38,21 @@ const JWGLXT_RE = new RegExp(
   'i',
 )
 
+/** 抓课表时先落到新技术学院教务首页；有会话会停在首页，没有会话会被踢回登录页 */
+const JWXT_HOME_URL = buildJwxtUrl('/xtgl/index_initMenu.html')
+
 async function classifyTimetableFailure(fallbackMessage: string): Promise<string> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 5000)
   try {
-    const res = await fetch(EHALL_HOME_URL, {
+    const res = await fetch(CAMPUS.jwxt.base, {
       method: 'GET',
       signal: controller.signal,
       headers: { Accept: 'text/html,application/xhtml+xml' },
     })
     if (res.status < 500) return '教务系统服务异常，当前无法同步课表。'
   } catch {
-    // 办事大厅本身也访问不到时保留原来的网络错误提示
+    // 教务系统本身也访问不到时保留原来的网络错误提示
   } finally {
     clearTimeout(timer)
   }
@@ -75,7 +77,7 @@ function EhallTimetableBridge() {
     syncEhallTimetable,
     failEhallSync,
   } = useApp()
-  const { hydrated: utilityHydrated, ehallLogged } = useUtility()
+  const { hydrated: utilityHydrated, jwxtLogged, loginJwxt, logoutJwxt } = useUtility()
   const [closedTick, setClosedTick] = useState(0)
   const webRef = useRef<WebView<Record<string, unknown>>>(null)
   const injectedTickRef = useRef(0)
@@ -89,19 +91,19 @@ function EhallTimetableBridge() {
     [fallback],
   )
   const active =
-    ehallSyncTick > 0 && closedTick !== ehallSyncTick && ehallLogged
+    ehallSyncTick > 0 && closedTick !== ehallSyncTick && jwxtLogged
 
   useEffect(() => {
     activeTickRef.current = active ? ehallSyncTick : 0
   }, [active, ehallSyncTick])
 
   const autoTrigger = useCallback(() => {
-    if (!hydrated || !utilityHydrated || !ehallLogged || !autoSync) return
+    if (!hydrated || !utilityHydrated || !jwxtLogged || !autoSync) return
     const now = Date.now()
     if (now - lastAutoRef.current < 5 * 60 * 1000) return
     lastAutoRef.current = now
     syncEhallTimetable()
-  }, [hydrated, utilityHydrated, ehallLogged, autoSync, syncEhallTimetable])
+  }, [hydrated, utilityHydrated, jwxtLogged, autoSync, syncEhallTimetable])
 
   useEffect(() => {
     autoTrigger()
@@ -111,12 +113,12 @@ function EhallTimetableBridge() {
     const sub = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return
       const now = Date.now()
-      if (!ehallLogged) return
+      if (!jwxtLogged) return
       if (now - lastAutoRef.current < 10 * 60 * 1000) return
       autoTrigger()
     })
     return () => sub.remove()
-  }, [autoTrigger, ehallLogged])
+  }, [autoTrigger, jwxtLogged])
 
   const closeTick = useCallback((tick: number) => {
     doneTickRef.current = tick
@@ -163,15 +165,19 @@ function EhallTimetableBridge() {
   const onNavigation = useCallback(
     (nav: WebViewNavigation) => {
       navUrlRef.current = nav.url || ''
-      if (
-        !nav.loading &&
-        JWGLXT_RE.test(nav.url || '') &&
-        !/login_slogin/i.test(nav.url || '')
-      ) {
+      if (nav.loading) return
+      const url = nav.url || ''
+      if (/login_slogin/i.test(url)) {
+        // 会话过期被踢回登录页：清掉登录标记，让课表页重新引导登录
+        void logoutJwxt()
+        finishWithError('新技术学院教务登录已失效，请重新登录后再同步课表。')
+        return
+      }
+      if (JWGLXT_RE.test(url)) {
         setTimeout(runScript, 150)
       }
     },
-    [runScript],
+    [finishWithError, logoutJwxt, runScript],
   )
 
   const onMessage = useCallback(
@@ -189,7 +195,8 @@ function EhallTimetableBridge() {
       if (msg.error) {
         const expired = /失效|登录/.test(msg.error)
         if (expired) {
-          finishWithError('办事大厅登录已失效，请重新登录后自动同步课表。')
+          void logoutJwxt()
+          finishWithError('新技术学院教务登录已失效，请重新登录后自动同步课表。')
         } else {
           failWithProbe(msg.error)
         }
@@ -201,6 +208,7 @@ function EhallTimetableBridge() {
           semester: semesterLabel(msg.xnm || fallback.xnm, msg.xqm || fallback.xqm),
           college: msg.college,
         })
+        void loginJwxt()
         closeTick(tick)
       } catch (err) {
         finishWithError(friendlyError(err, '课表同步失败，请稍后重试。'))
@@ -212,6 +220,8 @@ function EhallTimetableBridge() {
       failWithProbe,
       fallback,
       finishWithError,
+      loginJwxt,
+      logoutJwxt,
     ],
   )
 
@@ -222,7 +232,7 @@ function EhallTimetableBridge() {
       <WebView<Record<string, unknown>>
         key={`timetable-${ehallSyncTick}`}
         ref={webRef}
-        source={{ uri: EHALL_JW_SSO_URL }}
+        source={{ uri: JWXT_HOME_URL }}
         style={HIDDEN_STYLES.web}
         originWhitelist={['*']}
         javaScriptEnabled

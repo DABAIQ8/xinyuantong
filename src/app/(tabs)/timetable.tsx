@@ -85,7 +85,7 @@ export default function TimetableScreen() {
     ehallSyncError,
     syncEhallTimetable,
   } = useApp()
-  const { ehallLogged } = useUtility()
+  const { jwxtLogged } = useUtility()
   const { colors, mode, courseColors } = useTheme()
   const styles = useStyles()
   const insets = useSafeAreaInsets()
@@ -221,7 +221,7 @@ export default function TimetableScreen() {
 
       {ehallSyncError ? (
         <Pressable
-          onPress={() => router.push('/hbeu-login')}
+          onPress={() => router.push('/jwxt-login')}
           style={styles.syncErrorBar}
         >
           <Text style={styles.syncErrorBarText} numberOfLines={2}>
@@ -296,16 +296,16 @@ export default function TimetableScreen() {
                   : '还没有同步课表'}
             </Text>
             <Text style={styles.emptyText}>
-              {ehallLogged
+              {jwxtLogged
                 ? ehallSyncing
-                  ? '正在从办事大厅里的教务系统获取整学期课程，请稍候。'
-                  : '课表会从办事大厅里的教务系统自动同步，也可以点击立即同步。'
-                : '请先登录湖北工程学院办事大厅，登录后自动同步课表。'}
+                  ? '正在从新技术学院教务系统获取整学期课程，请稍候。'
+                  : '课表会从新技术学院教务系统自动同步，也可以点击立即同步。'
+                : '请先登录湖北工程学院新技术学院教务系统，登录后自动同步课表。'}
             </Text>
             <Pressable
               onPress={() => {
-                if (!ehallLogged) {
-                  router.push('/hbeu-login')
+                if (!jwxtLogged) {
+                  router.push('/jwxt-login')
                   return
                 }
                 if (!ehallSyncing) syncEhallTimetable()
@@ -313,11 +313,11 @@ export default function TimetableScreen() {
               style={styles.emptyButton}
             >
               <Text style={styles.emptyButtonText}>
-                {ehallLogged
+                {jwxtLogged
                   ? ehallSyncing
                     ? '同步中…'
                     : '立即同步'
-                  : '去登录办事大厅'}
+                  : '去登录教务系统'}
               </Text>
             </Pressable>
           </View>
