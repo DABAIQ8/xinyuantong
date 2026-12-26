@@ -6,7 +6,7 @@
 
 | 项目 | 文件 | 改动 |
 |---|---|---|
-| 应用名 | `app.json`、`src/config.ts` | 湖工通 → 新院通 |
+| 应用名 | `app.json`、`src/config.ts` | 湖工通 → 新院（曾用名“新院通”；包名、slug、scheme 保持不变） |
 | 包名 | `app.json` | `com.hugongtong.campus` → `com.xinyuantong.campus` |
 | slug / scheme | `app.json` | `hugongtong` → `xinyuantong` |
 | 版本 | `app.json` | 1.0.20 / 21 → 1.0.0 / 1（新包名视为全新应用） |
@@ -71,13 +71,15 @@
 
 ## 四、图标与启动图
 
-`assets/icon.png`、`splash-icon.png`、`android-icon-foreground.png` 是上游作者的原创插画（建筑 + 闪电 + 水波），**不含校徽**，按 MIT 可继续使用。若要品牌化，替换后执行：
+当前应用图标已按主人提供的湖北工程学院新技术学院校徽图片重制，源图为 `assets/app-icon-source.png`，普通图标、启动图、安卓自适应前景与单色图标均由脚本统一生成：
 
 ```bash
 npm run icons
 ```
 
-注意：**不要**使用新技术学院或湖北工程学院的校徽作为图标，校名与校徽不在 MIT 授权范围内。
+安卓自适应图标将校徽缩小到中央安全区，避免圆形或圆角裁切遮挡外圈文字；单色图标也从当前校徽提取，不再使用上游“建筑 + 闪电 + 水波”。
+
+注意：校名与校徽不在 MIT 授权范围内，当前仅按主人要求用于个人学习、非官方的服务来源识别，不代表学校授权；如学校或相应权利人提出要求，应停止使用并替换。
 
 ## 五、发布前检查
 

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "新院通",
+    "name": "新院",
     "slug": "xinyuantong",
     "scheme": "xinyuantong",
     "version": "1.0.0",
@@ -25,7 +25,7 @@
         "android.permission.VIBRATE"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#DFF8F0",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -68,13 +68,13 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "允许新院通使用相机，用于扫码绑定设备、扫码充电与网页内拍照上传。"
+          "cameraPermission": "允许新院使用相机，用于扫码绑定设备、扫码充电与网页内拍照上传。"
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "允许新院通在使用期间获取定位，用于查询本地天气、展示附近充电站以及部分官方网页内的地图定位。定位信息不用于后台跟踪，也不会发送给作者。"
+          "locationWhenInUsePermission": "允许新院在使用期间获取定位，用于查询本地天气、展示附近充电站以及部分官方网页内的地图定位。定位信息不用于后台跟踪，也不会发送给作者。"
         }
       ],
       "expo-notifications"

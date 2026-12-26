@@ -262,7 +262,7 @@ export default function ProfileScreen() {
               <Text style={styles.avatarText}>{(student?.name ?? '新').slice(0, 1)}</Text>
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={styles.name}>{student?.name ?? '新院通用户'}</Text>
+              <Text style={styles.name}>{student?.name ?? '新院用户'}</Text>
               <Text style={styles.heroSub}>
                 {ehallLogged ? `${semester} · 第 ${currentWeek} 周` : '尚未同步学籍与课表'}
               </Text>

@@ -58,7 +58,7 @@ const STEPS: GuideStep[] = [
   {
     no: 2,
     title: '在手机上复制「给 AI 的指令」',
-    lead: '打开手机上的新院通 → 电动车充电。',
+    lead: '打开手机上的新院 → 电动车充电。',
     details: [
       '如果还没登录，会看到「登录电动车充电」卡片，点「登录 / 粘贴令牌」；也可以直接点登录卡片下方的「不会获取令牌？查看小白图文教程」进入本页。',
       '在教程页顶部或底部点「复制给 AI 的指令」（令牌输入弹窗底部也有同一个按钮），提示已复制即可。',
@@ -126,10 +126,10 @@ const STEPS: GuideStep[] = [
   },
   {
     no: 8,
-    title: '回到新院通，一键读取并登录',
+    title: '回到新院，一键读取并登录',
     lead: '把令牌粘贴进 App，验证通过后就登录成功了。',
     details: [
-      '打开新院通 → 电动车充电，点「登录 / 粘贴令牌」。',
+      '打开新院 → 电动车充电，点「登录 / 粘贴令牌」。',
       '点输入框右上角的「一键读取剪贴板」，App 会自动填入以 eyJ 开头的令牌；也可以长按输入框手动粘贴。',
       '确认输入框里是一整段 eyJ 开头的字符后，点绿色按钮「验证并保存」，等 1～2 秒弹窗自动关闭即登录成功。',
     ],
@@ -150,7 +150,7 @@ const STEPS: GuideStep[] = [
   {
     no: 10,
     title: '完成检查',
-    lead: '回到新院通，确认登录后的页面状态。',
+    lead: '回到新院，确认登录后的页面状态。',
     details: [
       '电动车充电页顶部应显示充电钱包余额，下方出现「扫码充电」和「附近充电站」，不再显示登录卡片。',
       '余额旁会出现「自定义充值」入口，可以输入金额或选择套餐充值；如果场地后台暂未开放自定义金额，页面会如实显示服务器返回的提示。',
@@ -300,7 +300,7 @@ export default function WashpayerTokenGuideScreen() {
                 <Smartphone size={16} color={colors.indigo} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.prepareLabel}>手机上的新院通</Text>
+                <Text style={styles.prepareLabel}>手机上的新院</Text>
                 <Text style={styles.prepareText}>用来复制指令、读取令牌并验证登录。</Text>
               </View>
             </View>

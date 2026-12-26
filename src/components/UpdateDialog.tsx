@@ -338,7 +338,7 @@ export function UpdateDialog() {
           <View style={styles.permission}>
             <ShieldCheck size={13} color={colors.muted} />
             <Text style={styles.permissionText}>
-              安装包下载后会校验完整性。首次更新时，请在系统提示中允许新院通“安装未知应用”。
+              安装包下载后会校验完整性。首次更新时，请在系统提示中允许新院“安装未知应用”。
             </Text>
           </View>
 
@@ -360,7 +360,7 @@ export function UpdateDialog() {
 
           {installed && (
             <Text style={styles.installedText}>
-              安装程序已打开，请按系统提示完成安装；安装完成后重新打开新院通即可。
+              安装程序已打开，请按系统提示完成安装；安装完成后重新打开新院即可。
             </Text>
           )}
 

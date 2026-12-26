@@ -1,5 +1,5 @@
 /** 应用名称与标语 */
-export const APP_NAME = '新院通'
+export const APP_NAME = '新院'
 export const APP_TAGLINE = '课表 · 生活 · 待办 · 服务大厅'
 
 /**

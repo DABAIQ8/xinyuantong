@@ -205,7 +205,7 @@ export default function TodosScreen() {
     if (scheduled.denied) {
       appAlert(
         '已保存，但提醒未开启',
-        '系统通知权限被拒绝，所以这条待办不会弹出提醒。你可以到「系统设置 → 应用 → 新院通 → 通知」里打开权限后，再编辑这条待办重新设置提醒时间。',
+        '系统通知权限被拒绝，所以这条待办不会弹出提醒。你可以到「系统设置 → 应用 → 新院 → 通知」里打开权限后，再编辑这条待办重新设置提醒时间。',
       )
     } else if (scheduled.failed) {
       appAlert(

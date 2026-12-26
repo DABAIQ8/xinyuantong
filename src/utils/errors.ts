@@ -21,16 +21,16 @@ export function friendlyError(err: unknown, fallback: string): string {
     return '系统定位服务未开启。请打开系统定位，或手动搜索区县。'
   }
   if (/permission.*denied|denied.*permission|权限被拒绝/i.test(text)) {
-    return '定位权限被拒绝。请在系统设置中允许新院通使用定位，或手动搜索区县。'
+    return '定位权限被拒绝。请在系统设置中允许新院使用定位，或手动搜索区县。'
   }
   if (/Unable to download|download.*fail|下载失败/i.test(text)) {
     return '更新下载失败。请检查网络后重试。'
   }
   if (/No Activity found|ActivityNotFound/i.test(text)) {
-    return '无法打开系统安装界面。请允许新院通安装未知应用后重试。'
+    return '无法打开系统安装界面。请允许新院安装未知应用后重试。'
   }
   if (/INSTALL_FAILED|install.*fail|安装失败/i.test(text)) {
-    return '安装失败。请确认已允许新院通安装未知应用，并重新下载。'
+    return '安装失败。请确认已允许新院安装未知应用，并重新下载。'
   }
   if (/SHA|校验|hash/i.test(text)) {
     return '安装包校验失败。请重新下载更新。'
