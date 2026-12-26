@@ -1,0 +1,10 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "",
+  "sha256": "",
+  "size": 0,
+  "notes": "占位清单：当前版本与 app.json 的 versionCode 一致，因此 App 不会提示更新。发布新安装包时，把本文件的 versionCode 改成大于 app.json 的数值，并填上 apkUrl（GitHub Releases 直链）、sha256、size。",
+  "force": false,
+  "publishedAt": 1798329600000
+}
